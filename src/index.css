@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+/* Custom Theme Extensions */
+@theme {
+  --font-family-display: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ===== FULL SCREEN BACKGROUND ===== */
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes rotate-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.2); }
+}
+
+@keyframes slide-up {
+  0% { opacity: 0; transform: translateY(30px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===== SCREEN SHAKE ANIMATION ===== */
+@keyframes screen-shake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  10% { transform: translate(-10px, -5px) rotate(-0.5deg); }
+  20% { transform: translate(10px, 5px) rotate(0.5deg); }
+  30% { transform: translate(-5px, 10px) rotate(-0.3deg); }
+  40% { transform: translate(5px, -5px) rotate(0.3deg); }
+  50% { transform: translate(-8px, 3px) rotate(-0.4deg); }
+  60% { transform: translate(8px, -3px) rotate(0.4deg); }
+  70% { transform: translate(-3px, 8px) rotate(-0.2deg); }
+  80% { transform: translate(3px, -8px) rotate(0.2deg); }
+  90% { transform: translate(-5px, 5px) rotate(-0.3deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* ===== CELEBRATION ANIMATIONS ===== */
+
+/* Cannon Blast Animation */
+@keyframes cannonBlast {
+  0% {
+    transform: translate(0, 0) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translate(var(--tx, 0), var(--ty, -50px)) scale(1.5) rotate(45deg);
+  }
+  100% {
+    transform: translate(var(--tx, 0), var(--ty, -200px)) scale(0.3) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+/* Streamer Fall Animation */
+@keyframes streamerFall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Confetti Falling from top */
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* Balloon Rising from bottom */
+@keyframes balloonRise {
+  0% {
+    transform: translateY(0) scale(0.3) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(-10vh) scale(0.8) rotate(5deg);
+  }
+  50% {
+    transform: translateY(-50vh) scale(1) rotate(-3deg);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.1) rotate(5deg);
+    opacity: 0;
+  }
+}
+
+/* Firework Particle Animation */
+@keyframes fireworkParticle {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Star Pulse Animation */
+@keyframes starPulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.5) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+/* Sparkle Animation */
+@keyframes sparkle {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+/* Rotate Particles (Golden particles around text) */
+@keyframes rotate-particle {
+  0% { 
+    transform: rotate(0deg) translateX(-80px) rotate(0deg); 
+    opacity: 1; 
+  }
+  50% { opacity: 0.5; }
+  100% { 
+    transform: rotate(360deg) translateX(-80px) rotate(-360deg); 
+    opacity: 1; 
+  }
+}
+
+/* Winner Text Gradient Animation */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+/* Fade In Animation */
+@keyframes fade-in {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ===== CUSTOM UTILITIES ===== */
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+  .animate-bounce-subtle {
+    animation: bounce-subtle 2.5s ease-in-out infinite;
+  }
+  .animate-rotate-slow {
+    animation: rotate-slow 12s linear infinite;
+  }
+  .animate-shimmer {
+    animation: shimmer 3s linear infinite;
+  }
+  .animate-twinkle {
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  .animate-slide-up {
+    animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  
+  /* Celebration Animations */
+  .animate-screen-shake {
+    animation: screen-shake 0.8s ease-in-out forwards;
+  }
+  .animate-cannon-blast {
+    animation: cannonBlast 1.2s ease-out forwards;
+  }
+  .animate-streamer-fall {
+    animation: streamerFall 3s ease-in forwards;
+  }
+  .animate-confetti-fall {
+    animation: confettiFall 4s ease-in forwards;
+  }
+  .animate-balloon-rise {
+    animation: balloonRise 6s ease-out forwards;
+  }
+  .animate-firework-particle {
+    animation: fireworkParticle 1.2s ease-out forwards;
+  }
+  .animate-star-pulse {
+    animation: starPulse 2s ease-in-out infinite;
+  }
+  .animate-sparkle {
+    animation: sparkle 1.5s ease-in-out infinite;
+  }
+  .animate-rotate-particle {
+    animation: rotate-particle 3s linear infinite;
+  }
+  .animate-gradient-move {
+    animation: gradientMove 3s ease-in-out infinite;
+    background-size: 300% 300%;
+  }
+  .animate-pulse {
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  .animate-fade-in {
+    animation: fade-in 0.5s ease forwards;
+  }
+  
+  /* Glass Effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  /* Card Hover */
+  .card-hover {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card-hover:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  
+  /* Button Shine */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-shine::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-shine:hover::before {
+    left: 100%;
+  }
+  
+  /* Gradient Text */
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  
+  /* Clip Star for crackers */
+  .clip-star {
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+}
+
+/* ===== WINNER TEXT STYLES ===== */
+.winner-text {
+  background: linear-gradient(45deg, #ffd700, #ff6b6b, #48dbfb, #ffd700);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(255,215,0,0.3));
+}
+
+/* ===== CELEBRATION OVERLAY ===== */
+.celebration-overlay {
+  background: radial-gradient(circle at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.5);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.7);
+}
+
+/* ===== RESPONSIVE ===== */
+@layer utilities {
+  @media (min-width: 400px) {
+    .xs\:flex-row {
+      flex-direction: row !important;
+    }
+  }
+}
+
+/* ===== RESPONSIVE CELEBRATION ===== */
+@media (max-width: 640px) {
+  .winner-text {
+    font-size: 1.8rem !important;
+  }
+  .celebration-overlay .text-8xl {
+    font-size: 3.5rem !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .winner-text {
+    font-size: 2.8rem !important;
+  }
+}
+
+@media (min-width: 1025px) {
+  .winner-text {
+    font-size: 3.8rem !important;
+  }
+}
